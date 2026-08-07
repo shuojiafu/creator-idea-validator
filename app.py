@@ -18,6 +18,12 @@ load_dotenv()
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
+try:
+    for _key, _value in st.secrets.items():
+        os.environ.setdefault(_key, str(_value))
+except Exception:
+    pass  # no Streamlit secrets configured (e.g. running locally with only .env)
+
 st.set_page_config(page_title="Creator Idea Validator", page_icon="🎬", layout="wide")
 
 SUB_SCORE_LABELS = {
